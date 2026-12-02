@@ -67,7 +67,7 @@ func (x *FuncCallDef) Execute(e RxeHandler) any {
 			obj = CheckSystemError(node.Execute(e), e)
 		case *DictionaryDef, *Class, *ArrayDef, *TimeTimer, *TimeTicker, *ReturnDef,
 			*IntDef, *StringDef, *BoolDef, *DoubleDef, *NullDef, *ChannelDef, *WaitDef,
-			*HttpRequest, *HttpResponseRequest:
+			*HttpRequest, *HttpResponseRequest, *ExtClass:
 			return ThrowSystemErrorWithFormat("RXScript: object(%s) is not a callable", x.Name)
 		case Node:
 			e.SetCalling()

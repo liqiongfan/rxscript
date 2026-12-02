@@ -85,8 +85,12 @@ func RunScript(scriptName string, debug, goNum int) int {
 		classDefs:     make(map[string]*ClassDef, 64),
 		funcDefs:      make(map[string]*FunctionDef, 64),
 		packageDefs:   make(map[string]*Package, 64),
+		extClassDefs:  make(map[string]*ExtClass, 64),
 		goroutineChan: make(chan struct{}, goNum),
 	}
+
+	// register ext class
+	registerBuildInClass(engine)
 
 	// deal with import directives
 	for _, stmt := range lex.result {

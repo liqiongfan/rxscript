@@ -25,15 +25,21 @@ home(w, r) {
 
 main() {
   println(runtimeVersion())
+  v = http.new("GET", "https://www.jd.com", null)
+  v.setHeader("vet", "rxscript")
+  resp = v.do()
+  dump(resp.headers())
+  dump(resp.data())
 
+/*
   p = HttpPath()
-
   server = std.HttpServer()
   server.handleFunc("GET /static/", httpStripPrefix("/static/", httpFileServer(".")))
   server.handleFunc("GET /{$}", rootResponse)
   server.handleFunc("GET /hello", p.hello)
   server.run(":8081")
   // server.runWithTLS(":8081", "./cert.pem", "./key.pem")
+*/
 
   a = 10
   b = a++ // b = 10, a = 11

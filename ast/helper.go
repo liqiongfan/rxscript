@@ -4,7 +4,9 @@
 
 package ast
 
-import "strings"
+import (
+	"strings"
+)
 
 func convertToBool(qv any, e RxeHandler) bool {
 	qv = rawValue(qv, e)
@@ -56,6 +58,11 @@ func fetchFromRxe(e RxeHandler, name string) any {
 		if v.Base != nil && len(v.Base) > 0 {
 			recursiveClassBase(e, v, v.Base)
 		}
+		return v
+	}
+
+	// from ext class
+	if v, ok := e.GetFromExtClassDefs(name); ok {
 		return v
 	}
 

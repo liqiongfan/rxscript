@@ -17,6 +17,9 @@ type Rxe struct {
 	// function definitions
 	funcDefs map[string]*FunctionDef
 
+	// ext class definitions
+	extClassDefs map[string]*ExtClass
+
 	// package definitions
 	packageDefs map[string]*Package
 
@@ -124,6 +127,15 @@ func (e *Rxe) GetFromClassDefs(name string) (any, bool) {
 	return v, ok
 }
 
+func (e *Rxe) GetFromExtClassDefs(name string) (any, bool) {
+	v, ok := e.extClassDefs[name]
+	return v, ok
+}
+
+func (e *Rxe) SetFromExtClassDefs(name string, ec *ExtClass) {
+	e.extClassDefs[name] = ec
+}
+
 func (e *Rxe) GetFromPackageDefs(name string) (any, bool) {
 	v, ok := e.packageDefs[name]
 	return v, ok
@@ -146,6 +158,7 @@ func (e *Rxe) DumpRxe() RxeHandler {
 		classDefs:     make(map[string]*ClassDef, 32),
 		funcDefs:      make(map[string]*FunctionDef, 32),
 		packageDefs:   make(map[string]*Package, 32),
+		extClassDefs:  make(map[string]*ExtClass, 32),
 		callingObject: e.callingObject,
 		argsStack:     nil,
 		goroutineChan: e.goroutineChan,

@@ -7,6 +7,7 @@ package ast
 import (
 	"fmt"
 	"log"
+	"net/http"
 	"strconv"
 )
 
@@ -18,6 +19,7 @@ const (
 	ArrayIndexDefAstCmd
 	BoolDefAstCmd
 	ClassAstCmd
+	ExtClassAstCmd
 	ClassBodyDefAstCmd
 	ClassDefAstCmd
 	DivideDefAstCmd
@@ -120,6 +122,8 @@ type RxeHandler interface {
 	GetFromVariables(string) (any, bool)
 	GetFromFuncDefs(string) (any, bool)
 	GetFromClassDefs(string) (any, bool)
+	GetFromExtClassDefs(string) (any, bool)
+	SetFromExtClassDefs(string, *ExtClass)
 	GetFromPackageDefs(string) (any, bool)
 	SetCallingObject(*Class)
 	PushArgStack(NodeStore)
@@ -361,10 +365,36 @@ func toNodeValue(qv any, e RxeHandler) any {
 			ad.Value = append(ad.Value, toNodeValue(v[i], e).(Node))
 		}
 		return ad
+	case []string:
+		ad := &ArrayDef{Value: make([]Node, 0, 32)}
+		for i, _ := range v {
+			ad.Value = append(ad.Value, toNodeValue(v[i], e).(Node))
+		}
+		return ad
 	case map[string]any:
 		vd := &DictionaryDef{Values: make(map[string]Node, 32)}
 		for key, value := range v {
 			vd.Values[key] = toNodeValue(value, e).(Node)
+		}
+		return vd
+	case map[string][]string:
+		vd := &DictionaryDef{Values: make(map[string]Node, 32)}
+		for key, value := range v {
+			arr := &ArrayDef{Value: make([]Node, 0, 32)}
+			for _, vv := range value {
+				arr.Value = append(arr.Value, &StringDef{Value: vv})
+			}
+			vd.Values[key] = arr
+		}
+		return vd
+	case http.Header:
+		vd := &DictionaryDef{Values: make(map[string]Node, 32)}
+		for key, value := range v {
+			arr := &ArrayDef{Value: make([]Node, 0, 32)}
+			for _, vv := range value {
+				arr.Value = append(arr.Value, &StringDef{Value: vv})
+			}
+			vd.Values[key] = arr
 		}
 		return vd
 	}

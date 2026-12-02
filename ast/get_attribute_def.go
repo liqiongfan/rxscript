@@ -81,6 +81,13 @@ func (x *GetAttributeDef) Execute(e RxeHandler) any {
 
 		// otherwise return error.
 		return ThrowSystemErrorWithFormat("RXScript: '%s.%s' is private, can't access out of class", obj.Name, attrName)
+	case *ExtClass:
+		fn, ok := obj.GetFunction(attrName)
+		if !ok {
+			break
+		}
+		fn.Inject(obj)
+		return fn
 	case *ClassDef:
 		v, _ := fetchFromClassDef(e, obj, attrName)
 		return v
@@ -101,22 +108,16 @@ func (x *GetAttributeDef) Execute(e RxeHandler) any {
 		if fd.IsValid() {
 			return obj.toNode(fd, e)
 		}
-		return ThrowSystemErrorWithFormat(
-			"RXScript: the attribute '%s' is not defined in '%s'",
-			attrName,
-			x.Object,
-		)
 	case *DictionaryDef:
 		if v, ok := obj.Values[attrName]; ok {
 			return v
 		}
 		obj.Values[attrName] = &DictionaryDef{Values: map[string]Node{}}
 		return obj.Values[attrName]
-	default:
-		return ThrowSystemErrorWithFormat(
-			"RXScript: the attribute '%s' is not defined in '%s'",
-			attrName,
-			x.Object,
-		)
 	}
+	return ThrowSystemErrorWithFormat(
+		"RXScript: the attribute '%s' is not defined in '%s'",
+		attrName,
+		x.Object,
+	)
 }
