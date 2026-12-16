@@ -28,7 +28,7 @@ func (p *HttpRequestInfo) Execute(rxe RxeHandler) any {
 			&StringDef{v.Value.Host},
 			&StringDef{v.Value.Method},
 			&StringDef{v.Value.Proto},
-			// &StringDef{v.Value.Pattern},
+			//&StringDef{v.Value.Pattern},
 			&StringDef{v.Value.RemoteAddr},
 		}}
 	}

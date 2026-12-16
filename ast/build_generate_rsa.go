@@ -27,7 +27,7 @@ func NewGenerateRSAKey() *GenerateRSAKey {
 // Execute generateRSAKey(2048, "public.pem", "private.pem")
 func (p *GenerateRSAKey) Execute(rxe RxeHandler) any {
 	if len(p.Args) != 3 {
-		return ThrowSystemError("RXScript: generateRSAKey need three one string argument.")
+		return ThrowSystemError("RXScript: generateRSAKey need three string argument.")
 	}
 
 	bits := p.Args[0]

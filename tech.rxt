@@ -1,0 +1,12 @@
+main() {
+  v = [1,2,3,4,5,6]
+  for ik, val = range v {
+    println(ik, val, v[ik], v[5])
+  }
+
+  kv = {a: 10, b: 20, c: 99}
+  name = `c`
+  println(kv.b, kv["b"], kv[name])
+
+  return 0
+}

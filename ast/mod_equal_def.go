@@ -83,16 +83,21 @@ func (x *ModEqualDef) Execute(e RxeHandler) any {
 			return ret
 		case *ArrayIndexDef:
 			v := obj.Value.Execute(e)
+			index := rawValue(obj.Index.Any(e), e)
+			if _, ok := index.(int64); !ok {
+				return ThrowSystemError("RXScript: index must be an integer")
+			}
+			iv := index.(int64)
 			switch vv := v.(type) {
 			case *ArrayDef:
 				v := vv.Execute(e)
 				if v == nil {
 					return ThrowSystemError("RXScript: null value can't be indexed")
 				}
-				if obj.Index >= int64(len(v.(*ArrayDef).Value)) {
-					return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", obj.Index, len(v.([]Node)))
+				if iv >= int64(len(v.(*ArrayDef).Value)) {
+					return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(v.([]Node)))
 				}
-				v.(*ArrayDef).Value[obj.Index] = ret
+				v.(*ArrayDef).Value[iv] = ret
 				return ret
 			default:
 				return ThrowSystemErrorWithFormat("RXScript: value of '%v' can't be indexed", rawValue(vv, e))

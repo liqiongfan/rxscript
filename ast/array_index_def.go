@@ -19,15 +19,20 @@ var _ Node = (*ArrayIndexDef)(nil)
 // Index is 1
 type ArrayIndexDef struct {
 	Value Node
-	Index int64
+	Index Node
 }
 
 func (x *ArrayIndexDef) Any(handler RxeHandler) any {
 	nodes := x.Value.Any(handler).([]Node)
-	if x.Index >= int64(len(nodes)) {
-		return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", x.Index, len(nodes))
+	index := rawValue(x.Index.Any(handler), handler)
+	if _, ok := index.(int64); !ok {
+		return ThrowSystemError("RXScript: index must be an integer")
 	}
-	return nodes[x.Index].Any(handler)
+	iv := index.(int64)
+	if iv >= int64(len(nodes)) {
+		return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(nodes))
+	}
+	return nodes[iv].Any(handler)
 }
 
 func (x *ArrayIndexDef) String() string {
@@ -44,21 +49,26 @@ func (x *ArrayIndexDef) Type() CmdType {
 // user should use `CheckSystemError` to check value or system error occurred.
 func (x *ArrayIndexDef) Execute(e RxeHandler) any {
 	v := x.Value.Execute(e)
+	index := rawValue(x.Index.Any(e), e)
+	if _, ok := index.(int64); !ok {
+		return ThrowSystemError("RXScript: index must be an integer")
+	}
+	iv := index.(int64)
 	switch vv := v.(type) {
 	case *StringDef:
-		if x.Index >= int64(len(vv.Value)) {
-			return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", x.Index, len(vv.Value))
+		if iv >= int64(len(vv.Value)) {
+			return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(vv.Value))
 		}
-		return &StringDef{Value: string(vv.Value[x.Index])}
+		return &StringDef{Value: string(vv.Value[iv])}
 	case *ArrayDef:
 		v := vv.Execute(e)
 		if v == nil {
 			return ThrowSystemError("RXScript: null value can't be indexed")
 		}
-		if x.Index >= int64(len(v.(*ArrayDef).Value)) {
-			return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", x.Index, len(v.([]Node)))
+		if iv >= int64(len(v.(*ArrayDef).Value)) {
+			return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(v.([]Node)))
 		}
-		return v.(*ArrayDef).Value[x.Index]
+		return v.(*ArrayDef).Value[iv]
 	default:
 		return ThrowSystemErrorWithFormat("RXScript: value of '%v' can't be indexed", rawValue(vv, e))
 	}

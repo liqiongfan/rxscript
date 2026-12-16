@@ -60,16 +60,21 @@ func (x *VariableAssignDef) Execute(e RxeHandler) any {
 		}
 	case *ArrayIndexDef:
 		node := a.Value.Execute(e)
+		index := rawValue(a.Index.Any(e), e)
+		if _, ok := index.(int64); !ok {
+			return ThrowSystemError("RXScript: index must be an integer")
+		}
+		iv := index.(int64)
 		switch n := node.(type) {
 		case *ArrayDef:
 			v := n.Execute(e)
 			if v == nil {
 				return ThrowSystemError("RXScript: null value can't be indexed")
 			}
-			if a.Index >= int64(len(v.(*ArrayDef).Value)) {
-				return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", a.Index, len(v.([]Node)))
+			if iv >= int64(len(v.(*ArrayDef).Value)) {
+				return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(v.([]Node)))
 			}
-			v.(*ArrayDef).Value[a.Index] = x.Value.Execute(e).(Node)
+			v.(*ArrayDef).Value[iv] = x.Value.Execute(e).(Node)
 		default:
 			panic("RXScript: Unsupported feature")
 		}

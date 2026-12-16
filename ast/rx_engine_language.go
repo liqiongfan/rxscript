@@ -1819,11 +1819,11 @@ yynewstate:
 		}
 	case 120:
 		{
-			yyVAL.val = &ArrayIndexDef{Value: yyS[yypt-3].val.(Node), Index: yyS[yypt-1].val.(int64)}
+			yyVAL.val = &ArrayIndexDef{Value: yyS[yypt-3].val.(Node), Index: &IntDef{Value: yyS[yypt-1].val.(int64)}}
 		}
 	case 121:
 		{
-			yyVAL.val = &ArrayIndexDef{Value: yyS[yypt-3].val.(Node), Index: yyS[yypt-1].val.(int64)}
+			yyVAL.val = &ArrayIndexDef{Value: yyS[yypt-3].val.(Node), Index: &IntDef{Value: yyS[yypt-1].val.(int64)}}
 		}
 	case 122:
 		{
