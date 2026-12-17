@@ -38,7 +38,7 @@ type JsonLexer struct {
 
 func (lex *JsonLexer) Lex(lval *rxeJsonSymType) int {
 	token := getJsonToken(lex)
-	// fmt.Printf("token: %d, %s, %v\n", token, rxeJsonSymNames[rxeJsonXLAT[token]], lex.value)
+	//fmt.Printf("token: %d, %s, %v\n", token, rxeJsonSymNames[rxeJsonXLAT[token]], lex.value)
 	switch token {
 	case JSON_INT:
 		lval.val = &IntDef{Value: lex.value.(int64)}

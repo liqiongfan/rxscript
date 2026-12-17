@@ -60,33 +60,36 @@ yyc_std:
 		goto yy7
 	case ',':
 		goto yy8
-	case '.':
+	case '-':
 		yyt1=lex.cursor
 		goto yy9
+	case '.':
+		yyt1=lex.cursor
+		goto yy10
 	case '0':
 		yyt1=lex.cursor
-		goto yy11
+		goto yy12
 	case '1','2','3','4','5','6','7','8','9':
 		yyt1=lex.cursor
-		goto yy13
-	case ':':
 		goto yy14
-	case '[':
+	case ':':
 		goto yy15
-	case ']':
+	case '[':
 		goto yy16
+	case ']':
+		goto yy17
 	case 'f':
 		yyt1=lex.cursor
-		goto yy17
-	case 'n':
 		goto yy18
+	case 'n':
+		goto yy19
 	case 't':
 		yyt1=lex.cursor
-		goto yy19
-	case '{':
 		goto yy20
-	case '}':
+	case '{':
 		goto yy21
+	case '}':
+		goto yy22
 	default:
 		goto yy2
 	}
@@ -100,13 +103,13 @@ yy1:
         }
         return 0
       }
-//line "rx_json_scanner.go":104
+//line "rx_json_scanner.go":107
 yy2:
 	lex.cursor++
 yy3:
 //line "rx_json.re":130
 	{ return JSON_ERROR; }
-//line "rx_json_scanner.go":110
+//line "rx_json_scanner.go":113
 yy4:
 	lex.cursor++
 	t1=lex.cursor
@@ -117,7 +120,7 @@ yy4:
         lex.column += t2-t1
         goto std
       }
-//line "rx_json_scanner.go":121
+//line "rx_json_scanner.go":124
 yy5:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
@@ -136,7 +139,7 @@ yy6:
         lex.column = 1
         goto std
       }
-//line "rx_json_scanner.go":140
+//line "rx_json_scanner.go":143
 yy7:
 	lex.cursor++
 //line "rx_json.re":54
@@ -146,22 +149,35 @@ yy7:
         lex.column++
         goto std
       }
-//line "rx_json_scanner.go":150
+//line "rx_json_scanner.go":153
 yy8:
 	lex.cursor++
 //line "rx_json.re":50
 	{ return JSON_COMMA }
-//line "rx_json_scanner.go":155
+//line "rx_json_scanner.go":158
 yy9:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case '0','1','2','3','4','5','6','7','8','9':
-		goto yy9
-	default:
+	case '.':
 		goto yy10
+	case '0':
+		goto yy12
+	case '1','2','3','4','5','6','7','8','9':
+		goto yy14
+	default:
+		goto yy3
 	}
 yy10:
+	lex.cursor++
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case '0','1','2','3','4','5','6','7','8','9':
+		goto yy10
+	default:
+		goto yy11
+	}
+yy11:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":113
@@ -170,37 +186,37 @@ yy10:
         lex.column += t2-t1
         return JSON_DOUBLE
       }
-//line "rx_json_scanner.go":174
-yy11:
+//line "rx_json_scanner.go":190
+yy12:
 	yyaccept = 0
 	lex.cursor++
 	lex.backup=lex.cursor
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
 	case '.':
-		goto yy9
+		goto yy10
 	case '0','1','2','3','4','5','6','7','8','9':
 		fallthrough
 	case 'E':
 		fallthrough
 	case 'e':
-		goto yy23
+		goto yy24
 	case 'B':
 		fallthrough
 	case 'b':
-		goto yy27
+		goto yy28
 	case 'O':
 		fallthrough
 	case 'o':
-		goto yy29
+		goto yy30
 	case 'X':
 		fallthrough
 	case 'x':
-		goto yy30
+		goto yy31
 	default:
-		goto yy12
+		goto yy13
 	}
-yy12:
+yy13:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":83
@@ -209,57 +225,46 @@ yy12:
         lex.column += t2-t1
         return JSON_INT
       }
-//line "rx_json_scanner.go":213
-yy13:
+//line "rx_json_scanner.go":229
+yy14:
 	yyaccept = 0
 	lex.cursor++
 	lex.backup=lex.cursor
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
 	case '.':
-		goto yy9
+		goto yy10
 	case '0','1','2','3','4','5','6','7','8','9':
-		goto yy13
+		goto yy14
 	case 'E':
 		fallthrough
 	case 'e':
-		goto yy28
+		goto yy29
 	default:
-		goto yy12
+		goto yy13
 	}
-yy14:
+yy15:
 	lex.cursor++
 //line "rx_json.re":48
 	{ return JSON_COLON }
-//line "rx_json_scanner.go":235
-yy15:
+//line "rx_json_scanner.go":251
+yy16:
 	lex.cursor++
 //line "rx_json.re":44
 	{ return JSON_LEFT_SQUARE_BRACKET }
-//line "rx_json_scanner.go":240
-yy16:
+//line "rx_json_scanner.go":256
+yy17:
 	lex.cursor++
 //line "rx_json.re":46
 	{ return JSON_RIGHT_SQUARE_BRACKET }
-//line "rx_json_scanner.go":245
-yy17:
-	yyaccept = 1
-	lex.cursor++
-	lex.backup=lex.cursor
-	yych = lex.buff[lex.cursor]
-	switch (yych) {
-	case 'a':
-		goto yy31
-	default:
-		goto yy3
-	}
+//line "rx_json_scanner.go":261
 yy18:
 	yyaccept = 1
 	lex.cursor++
 	lex.backup=lex.cursor
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case 'u':
+	case 'a':
 		goto yy32
 	default:
 		goto yy3
@@ -270,40 +275,51 @@ yy19:
 	lex.backup=lex.cursor
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case 'r':
+	case 'u':
 		goto yy33
 	default:
 		goto yy3
 	}
 yy20:
+	yyaccept = 1
+	lex.cursor++
+	lex.backup=lex.cursor
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case 'r':
+		goto yy34
+	default:
+		goto yy3
+	}
+yy21:
 	lex.cursor++
 //line "rx_json.re":40
 	{ return JSON_LEFT_BRACE }
-//line "rx_json_scanner.go":283
-yy21:
+//line "rx_json_scanner.go":299
+yy22:
 	lex.cursor++
 //line "rx_json.re":42
 	{ return JSON_RIGHT_BRACE }
-//line "rx_json_scanner.go":288
-yy22:
+//line "rx_json_scanner.go":304
+yy23:
 	yyaccept = 2
 	lex.cursor++
 	lex.backup=lex.cursor
 	yych = lex.buff[lex.cursor]
-yy23:
+yy24:
 	switch (yych) {
 	case '0','1','2','3','4','5','6','7':
-		goto yy22
+		goto yy23
 	case '8','9':
-		goto yy25
+		goto yy26
 	case 'E':
 		fallthrough
 	case 'e':
-		goto yy28
+		goto yy29
 	default:
-		goto yy24
+		goto yy25
 	}
-yy24:
+yy25:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":95
@@ -312,60 +328,60 @@ yy24:
         lex.column += t2-t1
         return JSON_INT
       }
-//line "rx_json_scanner.go":316
-yy25:
+//line "rx_json_scanner.go":332
+yy26:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
 	case '0','1','2','3','4','5','6','7','8','9':
-		goto yy25
+		goto yy26
 	case 'E':
 		fallthrough
 	case 'e':
-		goto yy28
+		goto yy29
 	default:
-		goto yy26
+		goto yy27
 	}
-yy26:
+yy27:
 	lex.cursor=lex.backup
 	switch (yyaccept) {
 	case 0:
-		goto yy12
+		goto yy13
 	case 1:
 		goto yy3
 	default:
-		goto yy24
-	}
-yy27:
-	lex.cursor++
-	yych = lex.buff[lex.cursor]
-	switch (yych) {
-	case '0','1':
-		goto yy34
-	default:
-		goto yy26
+		goto yy25
 	}
 yy28:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case '-':
-		goto yy36
-	case '0','1','2','3','4','5','6','7','8','9':
-		goto yy9
+	case '0','1':
+		goto yy35
 	default:
-		goto yy26
+		goto yy27
 	}
 yy29:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case '0','1','2','3','4','5','6','7':
+	case '-':
 		goto yy37
+	case '0','1','2','3','4','5','6','7','8','9':
+		goto yy10
 	default:
-		goto yy26
+		goto yy27
 	}
 yy30:
+	lex.cursor++
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case '0','1','2','3','4','5','6','7':
+		goto yy38
+	default:
+		goto yy27
+	}
+yy31:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
@@ -374,18 +390,9 @@ yy30:
 	case 'A','B','C','D','E','F':
 		fallthrough
 	case 'a','b','c','d','e','f':
-		goto yy38
+		goto yy39
 	default:
-		goto yy26
-	}
-yy31:
-	lex.cursor++
-	yych = lex.buff[lex.cursor]
-	switch (yych) {
-	case 'l':
-		goto yy40
-	default:
-		goto yy26
+		goto yy27
 	}
 yy32:
 	lex.cursor++
@@ -394,27 +401,36 @@ yy32:
 	case 'l':
 		goto yy41
 	default:
-		goto yy26
+		goto yy27
 	}
 yy33:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case 'u':
+	case 'l':
 		goto yy42
 	default:
-		goto yy26
+		goto yy27
 	}
 yy34:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case '0','1':
-		goto yy34
+	case 'u':
+		goto yy43
 	default:
-		goto yy35
+		goto yy27
 	}
 yy35:
+	lex.cursor++
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case '0','1':
+		goto yy35
+	default:
+		goto yy36
+	}
+yy36:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":89
@@ -423,26 +439,26 @@ yy35:
         lex.column += t2-t1
         return JSON_INT
       }
-//line "rx_json_scanner.go":427
-yy36:
-	lex.cursor++
-	yych = lex.buff[lex.cursor]
-	switch (yych) {
-	case '0','1','2','3','4','5','6','7','8','9':
-		goto yy9
-	default:
-		goto yy26
-	}
+//line "rx_json_scanner.go":443
 yy37:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case '0','1','2','3','4','5','6','7':
-		goto yy37
+	case '0','1','2','3','4','5','6','7','8','9':
+		goto yy10
 	default:
-		goto yy24
+		goto yy27
 	}
 yy38:
+	lex.cursor++
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case '0','1','2','3','4','5','6','7':
+		goto yy38
+	default:
+		goto yy25
+	}
+yy39:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
@@ -451,11 +467,11 @@ yy38:
 	case 'A','B','C','D','E','F':
 		fallthrough
 	case 'a','b','c','d','e','f':
-		goto yy38
-	default:
 		goto yy39
+	default:
+		goto yy40
 	}
-yy39:
+yy40:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":101
@@ -464,40 +480,40 @@ yy39:
         lex.column += t2-t1
         return JSON_INT
       }
-//line "rx_json_scanner.go":468
-yy40:
-	lex.cursor++
-	yych = lex.buff[lex.cursor]
-	switch (yych) {
-	case 's':
-		goto yy42
-	default:
-		goto yy26
-	}
+//line "rx_json_scanner.go":484
 yy41:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case 'l':
+	case 's':
 		goto yy43
 	default:
-		goto yy26
+		goto yy27
 	}
 yy42:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
-	case 'e':
+	case 'l':
 		goto yy44
 	default:
-		goto yy26
+		goto yy27
 	}
 yy43:
 	lex.cursor++
+	yych = lex.buff[lex.cursor]
+	switch (yych) {
+	case 'e':
+		goto yy45
+	default:
+		goto yy27
+	}
+yy44:
+	lex.cursor++
 //line "rx_json.re":52
 	{ return JSON_NULL }
-//line "rx_json_scanner.go":500
-yy44:
+//line "rx_json_scanner.go":516
+yy45:
 	lex.cursor++
 	t1 = yyt1
 	t2=lex.cursor
@@ -507,23 +523,23 @@ yy44:
         lex.column += t2-t1
         return JSON_BOOL
       }
-//line "rx_json_scanner.go":511
+//line "rx_json_scanner.go":527
 /* *********************************** */
 yyc_string:
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
 	case 0x00:
-		goto yy46
+		goto yy47
 	case '\n':
 		yyt1=lex.cursor
-		goto yy49
+		goto yy50
 	case '"':
-		goto yy51
+		goto yy52
 	default:
 		yyt1=lex.cursor
-		goto yy47
+		goto yy48
 	}
-yy46:
+yy47:
 	lex.cursor++
 //line "rx_json.re":32
 	{
@@ -533,8 +549,8 @@ yy46:
         }
         return 0
       }
-//line "rx_json_scanner.go":537
-yy47:
+//line "rx_json_scanner.go":553
+yy48:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
@@ -543,11 +559,11 @@ yy47:
 	case '\n':
 		fallthrough
 	case '"':
-		goto yy48
+		goto yy49
 	default:
-		goto yy47
+		goto yy48
 	}
-yy48:
+yy49:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":61
@@ -555,17 +571,17 @@ yy48:
         lex.column+= t2 - t1
         goto std
       }
-//line "rx_json_scanner.go":559
-yy49:
+//line "rx_json_scanner.go":575
+yy50:
 	lex.cursor++
 	yych = lex.buff[lex.cursor]
 	switch (yych) {
 	case '\n':
-		goto yy49
-	default:
 		goto yy50
+	default:
+		goto yy51
 	}
-yy50:
+yy51:
 	t1 = yyt1
 	t2=lex.cursor
 //line "rx_json.re":66
@@ -574,8 +590,8 @@ yy50:
         lex.column=1
         goto std
       }
-//line "rx_json_scanner.go":578
-yy51:
+//line "rx_json_scanner.go":594
+yy52:
 	lex.cursor++
 //line "rx_json.re":72
 	{
@@ -588,7 +604,7 @@ yy51:
         lex.condition=yycstd
         return JSON_STRING
       }
-//line "rx_json_scanner.go":592
+//line "rx_json_scanner.go":608
 }
 //line "rx_json.re":131
 

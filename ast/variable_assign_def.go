@@ -89,6 +89,22 @@ func (x *VariableAssignDef) Execute(e RxeHandler) any {
 			default:
 				panic("RXScript: Unsupported feature")
 			}
+		case *ArrayDef:
+			key := a.Key.Execute(e)
+			index := rawValue(key, e)
+			if _, ok := index.(int64); !ok {
+				return ThrowSystemError("RXScript: index must be an integer")
+			}
+			iv := index.(int64)
+			if iv >= int64(len(n.Value)) {
+				return ThrowSystemErrorWithFormat("RXScript: index out of range, index: %d, total: %d", iv, len(n.Value))
+			}
+			switch k := key.(type) {
+			case *IntDef:
+				n.Value[k.Value] = x.Value.Execute(e).(Node)
+			default:
+				panic("RXScript: Unsupported feature")
+			}
 		default:
 			panic("RXScript: Unsupported feature")
 		}

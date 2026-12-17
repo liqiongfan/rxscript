@@ -80,25 +80,25 @@ func getJsonToken(lex *JsonLexer) int {
         return JSON_STRING
       }
 
-      <std> @t1 ("0" | [1-9][0-9]*) @t2 {
+      <std> @t1 "-"?("0" | [1-9][0-9]*) @t2 {
         lex.value, _ = strconv.ParseInt(lex.buff[t1:t2], 10, 64)
         lex.column += t2-t1
         return JSON_INT
       }
 
-      <std> @t1 '0b'[0-1]+ @t2 {
+      <std> @t1 "-"?'0b'[0-1]+ @t2 {
         lex.value, _ = strconv.ParseInt(lex.buff[t1:t2], 0, 64)
         lex.column += t2-t1
         return JSON_INT
       }
 
-      <std> @t1 ('0'|'0o')[0-7]+ @t2 {
+      <std> @t1 "-"?('0'|'0o')[0-7]+ @t2 {
         lex.value, _ = strconv.ParseInt(lex.buff[t1:t2], 0, 64)
         lex.column += t2-t1
         return JSON_INT
       }
 
-      <std> @t1 '0x'[0-9a-fA-F]+ @t2 {
+      <std> @t1 "-"?'0x'[0-9a-fA-F]+ @t2 {
         lex.value, _ = strconv.ParseInt(lex.buff[t1:t2], 0, 64)
         lex.column += t2-t1
         return JSON_INT
@@ -110,7 +110,7 @@ func getJsonToken(lex *JsonLexer) int {
         return JSON_BOOL
       }
 
-      <std> @t1 (("0."|"."|[1-9][0-9]*".")[0-9]*|[0-9]+'e'"-"?[0-9]+) @t2 {
+      <std> @t1 "-"?(("0."|"."|[1-9][0-9]*".")[0-9]*|[0-9]+'e'"-"?[0-9]+) @t2 {
         lex.value, _ = strconv.ParseFloat(lex.buff[t1:t2], 64)
         lex.column += t2-t1
         return JSON_DOUBLE

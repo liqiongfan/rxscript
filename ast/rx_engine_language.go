@@ -1431,6 +1431,10 @@ yynewstate:
 		}
 	case 27:
 		{
+			if yyS[yypt-0].val.(string) == `this` {
+				yylex.Error("func args can't be defined as 'this'")
+				os.Exit(1)
+			}
 			yyVAL.val = []string{yyS[yypt-0].val.(string)}
 		}
 	case 28:
